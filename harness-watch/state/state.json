@@ -4,8 +4,8 @@
     "Stop: ~/.claude/stop-hook-git-check.sh"
   ],
   "doc_hashes": {
-    "hooks": "d16003851f60562eaa793e6270316b17550f8e24691214d7d798e5a503537c79",
-    "claude-projects": "bb001025ad31826102295f48c7f08ae68f7560834511163e29f6e6b6d604c893",
-    "claude-code-on-the-web": "7b934fc27f3b6d36679e41bf2867f359de2680603f8625cfe09128246dd6e27f"
+    "hooks": "2d47606a51923554f32df7e157d62e56af10d0172ef71a722debbbf017ec3111",
+    "claude-projects": "2f2febb6f0061b9354765f71f59cca59fc5d98512865285f379722e103d77737",
+    "claude-code-on-the-web": "8222fb9d031f3d6b829fab702884ffd0a6ee3f6f5f33202390ca3aa9e08c3cac"
   }
 }
