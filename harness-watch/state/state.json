@@ -1,11 +1,11 @@
 {
-  "last_seen_version": "2.1.334",
+  "last_seen_version": "2.1.335",
   "launcher_hooks": [
     "Stop: ~/.claude/stop-hook-git-check.sh"
   ],
   "doc_hashes": {
-    "hooks": "b4932d92aa030df740285ed9d8b029c592c653ad24e6a70007a90f199c485665",
-    "claude-projects": "18b08d4ec30ac251047b51a6eddb15f3da24f45fdb2ca1a77fe205bb0c5cfab8",
-    "claude-code-on-the-web": "6aa6846e5fa31b300005126534beddbb1d611a098c08415dbe7701af8f1906e4"
+    "hooks": "7415c0fb9da6cdd0bfb42d0aafd941229cf78b92e1d0801b46dfcdbfaa47360d",
+    "claude-projects": "6ae68270870eddfc284c20bac8d25d11f4d3ae7c87bc1efdfbffe7c01a2fde0a",
+    "claude-code-on-the-web": "2c758afb1e1da68cae78d8177d92b77bbe1ee49b7e6ab6642433463903214082"
   }
 }
