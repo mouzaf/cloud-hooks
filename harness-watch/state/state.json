@@ -1,5 +1,5 @@
 {
-  "last_seen_version": "2.1.339",
+  "last_seen_version": "2.1.340",
   "launcher_hooks": [
     "Stop: ~/.claude/stop-hook-git-check.sh"
   ],
