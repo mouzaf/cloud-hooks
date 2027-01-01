@@ -48,8 +48,8 @@ Aanroep: `python3 ~/.claude/cloud-hooks/hooks/hooks.py <event>` (pad zoals `inst
 | Event | Buiten een project | In een project |
 |---|---|---|
 | UserPromptSubmit | `!!`: uitvoeren, blokkeren, uitvoer als `reason` (zoals nu) | `!!`: uitvoeren, niet blokkeren, uitvoer als `additionalContext` met de opdracht hem letterlijk als reply in een codeblok te zetten |
-| PreToolUse, matcher `mcp__hearthbot__reply` | n.v.t. | volledige `tool_input` teruggeven met `stop-hook: <label>` onder `text` |
-| PostToolUse, matcher `mcp__hearthbot__reply` | n.v.t. | in een `!!`-beurt: `{"continue": false}`, zodat de beurt direct na de reply eindigt |
+| PreToolUse, matcher `mcp__hearthbot__reply\|mcp__hearthbot__post_message` | n.v.t. | volledige `tool_input` teruggeven met `stop-hook: <label>` onder `text` |
+| PostToolUse, matcher `mcp__hearthbot__reply\|mcp__hearthbot__post_message` | n.v.t. | in een `!!`-beurt: `{"continue": false}`, zodat de beurt direct na de reply eindigt |
 | Stop | `{"systemMessage": "git <label>"}` (de app toont "Stop says: git <label>") | niets |
 
 ### Zelfcontrole
@@ -76,8 +76,10 @@ Daarom kopieert `session-start.sh` het script eerst ongewijzigd naar `stop-hook-
 
 - `SessionStart`: `session-start.sh`.
 - `UserPromptSubmit`: `hooks.py user-prompt-submit`.
-- `PreToolUse`, matcher `mcp__hearthbot__reply`: `hooks.py pre-reply`.
-- `PostToolUse`, matcher `mcp__hearthbot__reply`: `hooks.py post-reply`.
+- `PreToolUse`, matcher `mcp__hearthbot__reply|mcp__hearthbot__post_message`: `hooks.py pre-reply`.
+- `PostToolUse`, matcher `mcp__hearthbot__reply|mcp__hearthbot__post_message`: `hooks.py post-reply`.
+
+Nieuwere draden (gezien 2027-01-01) hebben `mcp__hearthbot__post_message` in plaats van `reply`. Daar vuurde PreToolUse niet voor die tool (wel voor `update_progress_checklist`), PostToolUse wel: `post-reply` werkt dus, het git-label en de waarschuwingen van `pre-reply` niet. Ook ontbrak `/root/.claude/stop-hook-git-check.sh` in die container.
 - `Stop`: `hooks.py stop`.
 
 ### Waarom `post-reply`
