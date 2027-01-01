@@ -4,11 +4,13 @@ buiten een project draait (6f29e8f) kan die dat niet meer; dit script draai
 je daarom zelf in een draad van een project.
 
   (7) CLAUDE_CODE_PROJECTS_SESSION is nog "1" (hooks.py: in_project()).
-  (8) de reply-tool heet nog mcp__hearthbot__reply (matcher in install.sh).
+  (8) een van de berichttools uit de matcher in install.sh staat in de
+      toollijst: mcp__hearthbot__reply (oudere draden) of
+      mcp__hearthbot__post_message (nieuwere draden).
 
 De toollijst van Claude is vanuit de shell niet te zien, dus Claude geeft de
 namen van zijn eigen tools mee. Alleen stdlib.
-Gebruik:  python3 harness-watch/project_check.py --tools mcp__hearthbot__reply mcp__hearthbot__react ...
+Gebruik:  python3 harness-watch/project_check.py --tools mcp__hearthbot__post_message mcp__hearthbot__react ...
           python3 harness-watch/project_check.py        # alleen punt 7
 Exitcode 0 als alles klopt, 1 als er iets afwijkt.
 """
@@ -18,7 +20,7 @@ import os
 import sys
 
 ENV = 'CLAUDE_CODE_PROJECTS_SESSION'
-REPLY_TOOL = 'mcp__hearthbot__reply'
+REPLY_TOOLS = ('mcp__hearthbot__reply', 'mcp__hearthbot__post_message')
 
 
 def main(argv=None):
@@ -39,12 +41,14 @@ def main(argv=None):
         tool = 'niet gecontroleerd: geef --tools mee'
     else:
         tools = [t.strip(',') for t in args.tools]
-        if REPLY_TOOL in tools:
-            tool = 'aanwezig'
+        found = [t for t in REPLY_TOOLS if t in tools]
+        if found:
+            tool = f'aanwezig: {", ".join(found)}'
         else:
             tool = 'ontbreekt'
             similar = [t for t in tools if 'reply' in t or 'hearthbot' in t]
-            problems.append(f'(8) {REPLY_TOOL} staat niet in de toollijst'
+            problems.append(f'(8) geen van {", ".join(REPLY_TOOLS)} staat in '
+                            'de toollijst'
                             + (f'; wel: {similar}' if similar else ''))
 
     print(json.dumps({'projects_session_env': env, 'reply_tool': tool,

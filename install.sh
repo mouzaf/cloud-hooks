@@ -22,6 +22,11 @@ from pathlib import Path
 
 here, settings = sys.argv[1], Path(sys.argv[2])
 hooks_py = f'python3 "{here}/hooks/hooks.py"'
+# De berichttool in een projectdraad: oudere draden hebben `reply`, nieuwere
+# (gezien 2027-01-01) `post_message`. Beide hebben een veld `text`.
+# Let op: in een nieuwe draad vuurde PreToolUse op 2027-01-01 niet voor
+# post_message (wel voor andere hearthbot-tools), PostToolUse wel.
+reply_tools = 'mcp__hearthbot__reply|mcp__hearthbot__post_message'
 
 
 def entry(command, matcher=None):
@@ -34,8 +39,8 @@ def entry(command, matcher=None):
 ours = {
     'SessionStart': [entry(f'"{here}/hooks/session-start.sh"')],
     'UserPromptSubmit': [entry(f'{hooks_py} user-prompt-submit')],
-    'PreToolUse': [entry(f'{hooks_py} pre-reply', 'mcp__hearthbot__reply')],
-    'PostToolUse': [entry(f'{hooks_py} post-reply', 'mcp__hearthbot__reply')],
+    'PreToolUse': [entry(f'{hooks_py} pre-reply', reply_tools)],
+    'PostToolUse': [entry(f'{hooks_py} post-reply', reply_tools)],
     'Stop': [entry(f'{hooks_py} stop')],
 }
 
