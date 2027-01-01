@@ -32,7 +32,7 @@ Events fall into three cadences:
 * per turn: `UserPromptSubmit`, `Stop`, `StopFailure`, and `Interrupt`
 * on every tool call inside the agentic loop: `PreToolUse` and `PostToolUse`, except [`EndConversation`](https://code.claude.com/docs/en/tools-reference#endconversation-tool-behavior) calls, which skip both
 
-![Hook lifecycle diagram showing optional Setup feeding into SessionStart, then a per-turn loop containing UserPromptSubmit, UserPromptExpansion for slash commands, the nested agentic loop (PreToolUse, PermissionRequest, PostToolUse, PostToolUseFailure, PostToolBatch, SubagentStart/Stop, TaskCreated, TaskCompleted), and Stop, StopFailure, or Interrupt, followed by TeammateIdle, PreCompact, PostCompact, and SessionEnd, with Elicitation and ElicitationResult nested inside MCP tool execution, PermissionDenied as a side branch from PermissionRequest for auto-mode denials, WorktreeCreate, WorktreeRemove, Notification, ConfigChange, InstructionsLoaded, CwdChanged, FileChanged, and DirectoryAdded as standalone async events, PreSkillShellCommand as a standalone blocking event that runs before a shell command in a loading skill, PreModelSwitch as a standalone sequential event that runs before a requested model switch, PostModelSwitch as a standalone async event that runs after the session's model changes, and MessageDisplay as a display-only event that runs while assistant message text streams](https://mintcdn.com/claude-code/dPifexZooABIGKLL/images/hooks-lifecycle.svg?fit=max\&auto=format\&n=dPifexZooABIGKLL\&q=85\&s=35596bd7aeb6de06d551ede2a595919c)
+![Hook lifecycle diagram showing optional Setup feeding into SessionStart, then a per-turn loop containing UserPromptSubmit, UserPromptExpansion for slash commands, the nested agentic loop (PreToolUse, PermissionRequest, PostToolUse, PostToolUseFailure, PostToolBatch, SubagentStart/Stop, TaskCreated, TaskCompleted), and Stop, StopFailure, or Interrupt, followed by TeammateIdle, PreCompact, PostCompact, and SessionEnd, with Elicitation and ElicitationResult nested inside MCP tool execution, PermissionDenied as a side branch from PermissionRequest for auto-mode denials, WorktreeCreate, WorktreeRemove, Notification, ConfigChange, InstructionsLoaded, CwdChanged, FileChanged, and DirectoryAdded as standalone async events, PreSkillShellCommand as a standalone blocking event that runs before a shell command in a loading skill, PreModelSwitch as a standalone sequential event that runs before a requested model switch, PostModelSwitch as a standalone async event that runs after the session's model changes, and MessageDisplay as a display-only event that runs while assistant message text streams](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/hooks-lifecycle.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=49fa0aeae84cbf0bd046dae3bc4d137b)
 
 The table below summarizes when each event fires. The [Hook events](#hook-events) section documents the full input schema and decision control options for each one.
 
@@ -222,7 +222,7 @@ To see how the event, the matcher, and the handler fit together, consider this `
 
 Now suppose Claude Code decides to run `Bash "rm -rf /tmp/build"` against the macOS/Linux config. Here's what happens:
 
-![Diagram of hook resolution: PreToolUse fires, the matcher checks for a Bash match, then the if condition checks for a Bash(rm \*) match. If both match, the hook command runs and returns permissionDecision deny, so the tool call is blocked and Claude Code continues. If either check fails to match, the hook is skipped and the tool call is allowed to proceed.](https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/hook-resolution.svg?fit=max\&auto=format\&n=ikqp3_70mqIahteV\&q=85\&s=be0bf3053550c26de5f54cd64674c197)
+![Diagram of hook resolution: PreToolUse fires, the matcher checks for a Bash match, then the if condition checks for a Bash(rm \*) match. If both match, the hook command runs and returns permissionDecision deny, so the tool call is blocked and Claude Code continues. If either check fails to match, the hook is skipped and the tool call is allowed to proceed.](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/hook-resolution.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=85c808178046e5d884af86cb48184932)
 
 **1. Event fires**
 
@@ -3414,6 +3414,8 @@ In addition to the [common input fields](#common-input-fields), ConfigChange hoo
 }
 ```
 
+When several skill, command, or agent files change together, such as when you switch Git branches, your hook can run once for all of them. The `file_path` field then names one of the files or the folder that contains them.
+
 #### ConfigChange decision control
 
 To block the [settings](https://code.claude.com/docs/en/settings.md#when-edits-take-effect) or [skill](https://code.claude.com/docs/en/skills.md#live-change-detection) reload that follows a change, have your `ConfigChange` hook exit with code 2 or return `"decision": "block"`. To discard a settings change, undo it on disk and restart each running session.
@@ -3599,8 +3601,8 @@ Claude Code reads `watchPaths` and `systemMessage` from their JSON output and di
 Runs when Claude Code creates a worktree in cases such as these:
 
 * You start a session with `claude --worktree`
-* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](https://code.claude.com/docs/en/tools-reference) tool
-* A [subagent uses `isolation: "worktree"`](https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope)
+* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](https://code.claude.com/docs/en/tools-reference#enterworktree-tool-behavior) tool
+* A [subagent uses `isolation: "worktree"`](https://code.claude.com/docs/en/worktrees#isolate-subagents-with-worktrees)
 * A [workflow](https://code.claude.com/docs/en/workflows.md#migrate-many-files-in-parallel) runs an agent in its own worktree
 * Claude Code isolates a [background session](https://code.claude.com/docs/en/agent-view.md#how-file-edits-are-isolated) in its own worktree
 * [`claude remote-control`](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) in `worktree` mode starts a session in its own worktree

@@ -16,9 +16,9 @@ agent:
 
 > [!NOTE]
 >
-> Projects are in public beta on Pro, Max, Ultra, Team, and Enterprise plans. Look for the **Projects** item in the sidebar at [claude.ai/code](https://claude.ai/code) or in the Code tab of the [desktop app](https://code.claude.com/docs/en/desktop.md). If you don't see it there, open the **More** menu.
+> Projects are in public beta on Pro, Max, Ultra, Team, and Enterprise plans. Look for the **Projects** item in the sidebar at [claude.ai/code](https://claude.ai/code) or in the Code tab of the [desktop app](https://code.claude.com/docs/en/desktop.md). If you don't see it there, check the **More** menu or the tabs in **Your library**.
 >
-> * **Pro, Max, and Ultra**: Projects are rolling out gradually. If you don't see the **Projects** item, [join the waitlist](https://claude.com/form/projects).
+> * **Pro, Max, and Ultra**: if you don't see the **Projects** item, Anthropic might not have turned Projects on for your account.
 > * **Team and Enterprise**: if you don't see the **Projects** item, ask an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) to [turn Projects on](#turn-projects-on-for-your-organization). If you see "Project coordinator is off for your organization" or "Projects aren't available to you right now", do the same. If you're on a custom role, ask the Owner to check [the permissions your role needs](#give-custom-roles-access-to-projects).
 > * **Enterprise Standard and Chat seats**: select **Projects** in the sidebar at [claude.ai](https://claude.ai). Your seat doesn't include Claude Code, so the Code tab isn't available to you.
 >
@@ -94,8 +94,8 @@ You create and use projects at [claude.ai/code](https://claude.ai/code), in the 
 
 Before you create a project, check your plan, your GitHub setup, and what the work needs to reach:
 
-* **Plan**: you're on a Pro, Max, Ultra, or Team plan, or you have an Enterprise seat other than **Lite**. Then check that you see a **New project** button:
-  * **Pro, Max, and Ultra**: at claude.ai/code or in the desktop app's Code tab, select **Projects** in the sidebar and look for the button. If you don't see the **Projects** item there or in the sidebar's **More** menu, [join the waitlist](https://claude.com/form/projects).
+* **Plan**: you're on a Pro, Max, Ultra, or Team plan, or you have an Enterprise seat other than **Lite**. Then check that you see a **New project** or **New** button:
+  * **Pro, Max, and Ultra**: open [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) in a browser and look for the button. If you see "Page not found", Anthropic might not have turned Projects on for your account.
   * **Team and Enterprise**: [Projects must be on for your organization](#turn-projects-on-for-your-organization). On the **Projects** page in claude.ai chat or Cowork, a **New project** button isn't a sign that Projects are on, because it also creates [classic projects](#classic-projects). To check, open [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) in a browser. That page opens on Enterprise **Standard** and **Chat** seats too. If you don't see the **New project** button there, ask an Owner.
 * **GitHub, if the project will work on code**: your code is on github.com rather than GitHub Enterprise Server, GitLab, or Bitbucket. Your connected GitHub account has push access to the repository, and the Claude GitHub App is installed on it. [Set up GitHub access](#set-up-github-access) has the steps.
 * **Network access, secrets, and tools**: for cloud threads, these come from the project's [cloud environment](#choose-an-environment-for-threads). The default environment already reaches [common package registries](https://code.claude.com/docs/en/cloud-environments.md#default-allowed-domains), so check this only if the work needs other domains, a secret, or a tool that isn't preinstalled. If the work needs an MCP server, check that it shows as connected in your [claude.ai connectors](https://claude.ai/customize/connectors).
@@ -106,7 +106,9 @@ Starting a project from scratch means opening the **New project** dialog, naming
 
 **1. Open Projects**
 
-At [claude.ai/code](https://claude.ai/code) or in the Code tab of the desktop app, select **Projects** in the left sidebar. If you don't see it there, open the **More** menu and select **Projects**. In a browser you can also go straight to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse). Then select **New project**.
+In a browser, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse). In the Code tab of the desktop app, select **Projects** in the left sidebar, in its **More** menu, or in the tabs of **Your library**.
+
+On that page, select **New project** or **New**.
 
 **2. Fill in the New project dialog**
 
@@ -144,7 +146,7 @@ If you see the **Continue in project** option for a session you started yourself
 A session on your own machine gets the same sidebar menu at claude.ai/code once you connect it through [Remote Control](https://code.claude.com/docs/en/remote-control.md#start-a-remote-control-session). From a project, Claude can't read the transcript of a session that connected while the [**Require trusted devices**](https://code.claude.com/docs/en/remote-control.md#trusted-devices) setting was on for your account. If that setting is off:
 
 1. If the session isn't connected yet, run `/remote-control` in it. If it connected while that setting was on, disconnect it and connect it again first.
-2. In a browser, find the session's row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Continue in project** submenu.
+2. In a browser, find the session's row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Move > Continue in project** submenu.
 
 #### Bring a session's work into a project yourself
 
@@ -344,7 +346,7 @@ While the thread runs, a laptop icon in its header shows whether your computer i
 
 ### Message another project
 
-Claude in one project can message Claude in another of your projects, to pass on a decision, ask a question, or hand over work. Messages between projects are available on Pro, Max, and Ultra plans.
+Claude in one project can message Claude in another of your projects, to pass on a decision, ask a question, or hand over work. Messages between projects are available on Pro, Max, and Ultra plans. On Team and Enterprise plans, an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) first needs to turn on the **Messages between projects** setting at [**Organization settings > Projects**](https://claude.ai/admin-settings/projects).
 
 In the project conversation, say what to send and name the project it goes to. For example:
 
@@ -362,7 +364,19 @@ If Claude in the other project replies, the reply appears in the conversation yo
 
 #### Stop messages between projects
 
-At claude.ai/code or in the desktop app, open **Project settings > General** and turn off **Let this project and other projects message each other**. This also clears the project's **Always allow** choices.
+At claude.ai/code or in the desktop app, open **Project settings > General** and turn off **Let this project and other projects message each other**. This also clears the project's **Always allow** choices for messages.
+
+### Let Claude read another project
+
+If you turn on access to one of your projects, Claude in all your other projects can read its [project conversation](#how-a-project-is-organized), threads, files, and instructions. In some cases it can also read the [project memory](#give-a-project-standing-context). Claude can stop, rename, archive, or restore the project's threads too. Access is available on Pro, Max, and Ultra plans and is off for each project by default.
+
+To have Claude read another project, name it in the project conversation and say what you need, such as "Check my Payments API project for how it handles retries". Claude then asks for access. If you select **Always allow**, you turn on that project's **Let Claude access this project from elsewhere** setting. Claude in all your other projects can then access that project until you turn the setting off.
+
+#### Turn Claude's access to a project on or off
+
+At claude.ai/code or in the desktop app, open **Project settings > General** in the project you want Claude to read, and turn **Let Claude access this project from elsewhere** on or off. When it's on, [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) can access the project too.
+
+If you allow access to a project in Claude Duet, Claude in your other projects can access it too, unless you turned that project's setting off. If you turn on **Access all my projects** in Claude Duet's settings, all your projects open to each other, except any whose setting you turned off. If you turn that switch off later, the projects it opened stay open.
 
 ## Give a project standing context
 
@@ -376,7 +390,7 @@ Project memory, project instructions, and the project's repositories, files, and
 
 > [!NOTE]
 >
-> Project memory is separate from the [auto memory](https://code.claude.com/docs/en/memory.md) of your local sessions. Its files appear under **Auto memory** in **Project settings > Memory**.
+> Project memory is separate from the [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) of your local sessions. Its files appear under **Auto memory** in **Project settings > Memory**.
 
 Each cloud thread also reads the `CLAUDE.md` files in the project's repositories when it starts. Put instructions about a repository in its `CLAUDE.md`, and notes about the project in project memory.
 
@@ -480,6 +494,7 @@ Settings save as you change them; a text field you're editing, such as the goal 
 | Usage | Usage | [Token use](#usage-and-cost) by thread |
 | Memory | Memory | The project's [memory files](#give-a-project-standing-context) |
 | Continue threads automatically when usage limits reset | General | Whether a thread or the project conversation that [stops at a usage limit](#usage-limit-reached) continues on its own when the limit resets. On by default. |
+| Let Claude access this project from elsewhere | General | Whether Claude in [your other projects](#read-another-project) can read this project and manage its threads. Off by default, unless you allowed access in Claude Duet. |
 | Let this project and other projects message each other | General | Whether this project can [message your other projects](#message-another-project) and receive messages from them. On by default. |
 | Restart Claude | Advanced | Restarts the project conversation when [Claude stops responding there](#claude-hasnt-responded) |
 | Pause | Advanced | Pauses the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
@@ -612,7 +627,7 @@ A classic project is the earlier kind of project in claude.ai chat and Cowork. I
 ## Limitations
 
 * With a Claude account, projects are available at claude.ai/code, in the desktop app, and in the Claude mobile app. They aren't available in the terminal CLI, the VS Code extension, or the JetBrains plugin.
-* Project threads are [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md), or sessions on your own machine connected through [Remote Control](https://code.claude.com/docs/en/remote-control.md). [Security](https://code.claude.com/docs/en/security.md) and [Data usage](https://code.claude.com/docs/en/data-usage.md) cover how cloud sessions are isolated and what's retained, and [Connection and security](https://code.claude.com/docs/en/remote-control.md#connection-and-security) covers how a thread on your machine connects and what's stored.
+* Project threads are [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md), or sessions on your own machine connected through [Remote Control](https://code.claude.com/docs/en/remote-control.md). [Security](https://code.claude.com/docs/en/security.md#cloud-execution-security) and [Data usage](https://code.claude.com/docs/en/data-usage.md) cover how cloud sessions are isolated and what's retained, and [Connection and security](https://code.claude.com/docs/en/remote-control.md#connection-and-security) covers how a thread on your machine connects and what's stored.
 * A cloud thread's sandbox pauses between turns and resumes when the thread continues. If the sandbox can't be resumed, the thread continues from a fresh clone, so uncommitted changes can be lost. On long tasks, ask Claude to commit and push work in progress.
 * A project belongs to one user. You can't share a project with another user.
 * A thread belongs to one project. You can't move or copy a thread to another project, or move it out to stand alone. To bring work in, choose [**Move to project**](#move-into-a-project) for a chat or cloud session, or [**Continue in project**](#start-from-an-existing-cloud-session) where a session's menu shows that instead. You can't merge two projects into one.
