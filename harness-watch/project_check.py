@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Punt 7 en 8 van de harness-check, direct gecontroleerd. Sinds de routine
+"""Punt 5 en 6 van de harness-check, direct gecontroleerd. Sinds de routine
 buiten een project draait (6f29e8f) kan die dat niet meer; dit script draai
 je daarom zelf in een draad van een project.
 
-  (7) CLAUDE_CODE_PROJECTS_SESSION is nog "1" (hooks.py: in_project()).
-  (8) een van de berichttools uit de matcher in install.sh staat in de
+  (5) CLAUDE_CODE_PROJECTS_SESSION is nog "1" (hooks.py: in_project()).
+  (6) een van de berichttools uit de matcher in install.sh staat in de
       toollijst: mcp__hearthbot__reply (oudere draden) of
       mcp__hearthbot__post_message (nieuwere draden).
 
@@ -34,7 +34,7 @@ def main(argv=None):
     if env != '1':
         hint = [f'{k}={v}' for k, v in sorted(os.environ.items())
                 if k.startswith('CLAUDE_CODE_') and 'PROJECT' in k.upper()]
-        problems.append(f'(7) {ENV} is {env!r}, verwacht "1"'
+        problems.append(f'(5) {ENV} is {env!r}, verwacht "1"'
                         + (f'; wel gezien: {hint}' if hint else ''))
 
     if args.tools is None:
@@ -47,7 +47,7 @@ def main(argv=None):
         else:
             tool = 'ontbreekt'
             similar = [t for t in tools if 'reply' in t or 'hearthbot' in t]
-            problems.append(f'(8) geen van {", ".join(REPLY_TOOLS)} staat in '
+            problems.append(f'(6) geen van {", ".join(REPLY_TOOLS)} staat in '
                             'de toollijst'
                             + (f'; wel: {similar}' if similar else ''))
 

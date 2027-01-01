@@ -33,15 +33,9 @@ CHANGELOG = 'https://code.claude.com/docs/en/changelog.md'
 DOC_PAGES = ['hooks', 'claude-projects', 'claude-code-on-the-web']
 DOC_URL = 'https://code.claude.com/docs/en/{}.md'
 
+# CCR Stop-hook die session-start.sh stil zet (alle niet-nul exits op 0).
 GIT_CHECK = Path('/root/.claude/stop-hook-git-check.sh')
-# Ongewijzigde kopie die session-start.sh maakt voordat hij GIT_CHECK stil
-# zet; hooks.py draait die kopie.
-GIT_CHECK_COPY = Path('/root/.claude/stop-hook-git-check.orig.sh')
-GIT_CHECK_MARKER = '# cloud-hooks: alle exits op 0 gezet door session-start.sh'
 LAUNCHER = Path.home() / '.claude' / 'launcher-settings.json'
-# stderr-teksten waar hooks.py (LABELS) op matcht
-GIT_CHECK_NEEDLES = ['uncommitted changes', 'untracked files', 'Unverified',
-                     'unpushed commit']
 
 KEYWORDS = re.compile(
     r'hook|systemMessage|updatedInput|additionalContext|UserPromptSubmit|'
@@ -127,32 +121,13 @@ def check_container(state, report):
         if not shutil.which(tool):
             report['problems'].append(f'`{tool}` ontbreekt in de container')
 
-    if not GIT_CHECK.is_file():
-        report['problems'].append(f'{GIT_CHECK} ontbreekt')
-    else:
-        src = GIT_CHECK.read_text()
-        if GIT_CHECK_MARKER not in src.splitlines():
-            report['problems'].append(
-                f'{GIT_CHECK.name} is niet door session-start.sh stil gezet '
-                '(markeerregel ontbreekt)')
-        elif re.search(r'\bexit +(?!0\b)\S', src):
-            report['problems'].append(
-                f'{GIT_CHECK.name} heeft na session-start.sh nog een niet-nul '
-                '`exit` en geeft dus eigen meldingen; pas de sed aan')
-    if not GIT_CHECK_COPY.is_file():
-        report['problems'].append(f'{GIT_CHECK_COPY} ontbreekt (maakt '
-                                  'session-start.sh; hooks.py draait hem)')
-    else:
-        src = GIT_CHECK_COPY.read_text()
-        missing = [n for n in GIT_CHECK_NEEDLES if n not in src]
-        if missing:
-            report['problems'].append(
-                f'{GIT_CHECK_COPY.name} bevat niet meer: {missing} '
-                '(labels in hooks.py matchen daar op)')
-        if not re.search(r'\bexit +[1-9]', src):
-            report['problems'].append(
-                f'{GIT_CHECK_COPY.name} heeft geen niet-nul `exit` meer; '
-                'hooks.py leidt het label daar van af')
+    # Ontbreekt het script, dan is er niets stil te zetten: geen probleem.
+    if GIT_CHECK.is_file() and re.search(r'\bexit +(?!0\b)\S',
+                                         GIT_CHECK.read_text()):
+        report['problems'].append(
+            f'{GIT_CHECK.name} heeft na session-start.sh nog een niet-nul '
+            '`exit` en kan Claude dus weer tot commit/push dwingen; pas de '
+            'sed in session-start.sh aan')
 
     try:
         hooks = json.loads(LAUNCHER.read_text()).get('hooks', {})

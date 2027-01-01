@@ -23,9 +23,7 @@ from pathlib import Path
 here, settings = sys.argv[1], Path(sys.argv[2])
 hooks_py = f'python3 "{here}/hooks/hooks.py"'
 # De berichttool in een projectdraad: oudere draden hebben `reply`, nieuwere
-# (gezien 2027-01-01) `post_message`. Beide hebben een veld `text`.
-# Let op: in een nieuwe draad vuurde PreToolUse op 2027-01-01 niet voor
-# post_message (wel voor andere hearthbot-tools), PostToolUse wel.
+# (gezien 2027-01-01) `post_message`.
 reply_tools = 'mcp__hearthbot__reply|mcp__hearthbot__post_message'
 
 
@@ -39,9 +37,7 @@ def entry(command, matcher=None):
 ours = {
     'SessionStart': [entry(f'"{here}/hooks/session-start.sh"')],
     'UserPromptSubmit': [entry(f'{hooks_py} user-prompt-submit')],
-    'PreToolUse': [entry(f'{hooks_py} pre-reply', reply_tools)],
     'PostToolUse': [entry(f'{hooks_py} post-reply', reply_tools)],
-    'Stop': [entry(f'{hooks_py} stop')],
 }
 
 
@@ -51,8 +47,14 @@ def is_ours(e):
 
 s = json.loads(settings.read_text()) if settings.exists() else {}
 hooks = s.setdefault('hooks', {})
+# Eerst al onze regels weg, ook bij events die we niet meer gebruiken (zoals
+# PreToolUse en Stop van het vroegere git-label).
+for event in list(hooks):
+    hooks[event] = [e for e in hooks[event] if not is_ours(e)]
+    if not hooks[event]:
+        del hooks[event]
 for event, entries in ours.items():
-    hooks[event] = [e for e in hooks.get(event, []) if not is_ours(e)] + entries
+    hooks[event] = hooks.get(event, []) + entries
 settings.write_text(json.dumps(s, indent=2) + '\n')
 print(f'cloud-hooks: {len(ours)} hooks gezet in {settings}')
 EOF
@@ -70,8 +72,7 @@ echo 'cloud-hooks: /usr/local/bin/wanda_url gezet'
 # `wanda_renew` haalt de nieuwste main op en draait dit script en
 # session-start.sh opnieuw, voor een lopende sessie waarin het gecachete
 # setup-script een oudere versie zette of SessionStart nooit draaide.
-# session-start.sh is herhaalbaar: een al gepatcht git-check-script laat het
-# staan. Bash leest het {}-blok in zijn geheel voordat het iets uitvoert, dus
+# session-start.sh is herhaalbaar. Bash leest het {}-blok in zijn geheel voordat het iets uitvoert, dus
 # het maakt niet uit dat install.sh wanda_renew intussen overschrijft.
 cat > /usr/local/bin/wanda_renew <<RENEW
 #!/bin/bash
